@@ -11,6 +11,9 @@
   };
   const nav=document.querySelector(".navlinks");
   if(nav) links.slice(0,2).forEach(([label,href])=>addLink(nav,label,href));
+  const frenchPages = [["Français · Nos engagements","engagements-fr.html"],["Français · Impact","impact-fr.html"],["Français · Confidentialité","confidentialite-fr.html"],["Français · Code des bénévoles","code-benevoles-fr.html"]];
+  const header=document.querySelector(".top, header");
+  if(header && !header.querySelector("a[href=\"engagements-fr.html\"]")){const a=document.createElement("a");a.href="engagements-fr.html";a.textContent="Français";a.style.cssText="color:#efcf62;margin-left:14px";header.append(a)}
   const footer=document.querySelector(".footer-links");
   if(footer) links.forEach(([label,href])=>addLink(footer,label,href));
   document.querySelectorAll("form").forEach(form=>{
