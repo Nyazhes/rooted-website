@@ -18,6 +18,7 @@ function formatDate(v){return v?new Date(v).toLocaleString():''}
 async function checkAccess(){
  const {data:{session}}=await supabase.auth.getSession();
  if(!session){$('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}
+ const {data:bootstrapped,error:bootstrapError}=await supabase.rpc('bootstrap_wearerooted_owner');
  const {data:allowed,error}=await supabase.rpc('is_current_user_admin');
  if(error||allowed!==true){await supabase.auth.signOut();$('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');notice('loginNotice','This account is not authorised for the WEAREROOTED admin portal. Ask the portal owner to grant administrator access.',true);return}
  $('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('welcome').textContent='Signed in as '+(session.user.email||'administrator');await loadAll();
