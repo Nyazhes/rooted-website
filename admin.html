@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WEAREROOTED | Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#183d2b;--leaf:#637b4b;--gold:#d5bd7b;--cream:#f4f1e8;--ink:#203126;--muted:#718075;--line:#e1e7df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:var(--forest);color:#fff;padding:22px clamp(18px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:700;letter-spacing:.16em;font-size:13px}.brand span{color:var(--gold)}.top small{color:#d4dfd4}
+main{max-width:1320px;margin:auto;padding:34px clamp(16px,4vw,48px) 70px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:var(--leaf);font-size:11px;font-weight:700}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 28px}.heading h1{font:600 clamp(32px,4vw,48px) "Playfair Display",serif;margin:5px 0}.heading p{color:var(--muted);margin:0}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 5px 24px #1a3a1f08}.login{max-width:480px;margin:55px auto}.login h2{font:600 30px "Playfair Display",serif;margin:8px 0}.muted{color:var(--muted);line-height:1.6}.field{display:block;margin:15px 0;font-size:13px;font-weight:600}.field input,.field select,.field textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #d6ded5;border-radius:7px;background:white;color:var(--ink)}.field textarea{min-height:90px}
+.btn{border:0;border-radius:7px;padding:11px 16px;background:var(--forest);color:#fff;font-weight:600}.btn.gold{background:var(--gold);color:var(--forest)}.btn.light{background:#edf2eb;color:var(--forest)}.btn.danger{background:#fff0ed;color:#9c3b2d}.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{margin-top:14px;padding:12px;border-radius:7px;background:#eef4ed;color:#315a3a;font-size:13px}.notice.error{background:#fff0ed;color:#9c3b2d}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 16px;margin-bottom:18px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--forest);padding:10px 14px;border-radius:7px}.tab.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px}.stat strong{display:block;font-size:27px;color:var(--forest)}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 18px;flex-wrap:wrap}.toolbar input{padding:11px 13px;border:1px solid var(--line);border-radius:7px;min-width:min(100%,280px)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#f7f9f6}td strong{color:var(--forest)}td small{display:block;color:var(--muted);margin-top:4px;max-width:340px;white-space:normal;line-height:1.5}td select{padding:8px;border:1px solid var(--line);border-radius:6px;background:white}
+.empty{padding:28px;text-align:center;color:var(--muted)}.hidden{display:none!important}.rowactions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#102318a8;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{background:white;width:min(640px,100%);max-height:90vh;overflow:auto;border-radius:12px;padding:25px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{font:600 26px "Playfair Display",serif}.close{border:0;background:#eef2ec;border-radius:50%;width:34px;height:34px}
+footer{color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{display:block}.heading .btn{margin-top:15px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">WE ARE <span>ROOTED</span></div><small>Secure administration portal</small></header>
+<main>
+<section id="loginPanel" class="panel login">
+<div class="eyebrow">Team access only</div><h2>Welcome back.</h2>
+<p class="muted">Sign in using your authorised WEAREROOTED administrator email. We'll send a secure sign-in link to your inbox.</p>
+<form id="loginForm"><label class="field">Administrator email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label><button class="btn" type="submit">Send secure sign-in link</button></form>
+<div id="loginNotice" aria-live="polite"></div>
+</section>
+<section id="appPanel" class="hidden">
+<div class="heading"><div><div class="eyebrow">WEAREROOTED operations</div><h1>Admin dashboard</h1><p id="welcome"></p></div><button id="signOut" class="btn light">Sign out</button></div>
+<div id="appNotice" aria-live="polite"></div>
+<div class="stats" id="stats"></div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="volunteers">Volunteers</button><button class="tab" data-view="ambassadors">Ambassadors</button><button class="tab" data-view="enquiries">Enquiries</button><button class="tab" data-view="supporters">Supporters</button><button class="tab" data-view="opportunities">Opportunities</button>
+</nav>
+<div id="view"></div>
+</section>
+<footer>Private team workspace · WE ARE ROOTED IN RESPONSIBILITY</footer>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Create opportunity</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><form id="opportunityForm">
+<label class="field">Opportunity title<input name="title" required maxlength="160"></label>
+<label class="field">Short summary<textarea name="summary" required maxlength="500"></textarea></label>
+<label class="field">Full description<textarea name="description" required></textarea></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="field">Location<input name="location"></label><label class="field">Country<input name="country"></label></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="field">Participation mode<select name="mode"><option value="in_person">In person</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option></select></label><label class="field">Who can apply?<select name="opportunity_type"><option value="individual">Individuals</option><option value="organisation">Organisations</option><option value="both">Both</option></select></label></div>
+<label class="field">Application deadline<input type="datetime-local" name="application_deadline"></label>
+<label class="field">Requirements (one per line)<textarea name="requirements"></textarea></label>
+<label class="field">Skills (one per line)<textarea name="skills"></textarea></label>
+<label class="field">Status<select name="status"><option value="draft">Draft</option><option value="open">Open</option><option value="closed">Closed</option></select></label>
+<div class="rowactions"><button class="btn" type="submit">Save opportunity</button><button class="btn light" type="button" id="cancelModal">Cancel</button></div><div id="modalNotice" aria-live="polite"></div>
+</form></div></div>
+<script type="module" src="/admin.js"></script>
+</body></html>
