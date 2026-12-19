@@ -49,8 +49,7 @@ function render(view){
  if(!rows.length){const row=document.createElement('tr'),td=cell('No records found.');td.colSpan=5;td.className='empty';row.append(td);tbody.append(row);return}
  rows.forEach(r=>{
  const row=document.createElement('tr');row.append(cell(c.label==='email'?(r.full_name||r.email):r[c.label]));
- const details=cell(c.detail(r));details><never>;
- const det=cell(c.detail(r));det.append(document.createElement('small'));det.lastChild.textContent=c.detail(r);row.append(det);
+ const det=cell('');const small=document.createElement('small');small.textContent=c.detail(r);det.append(small);row.append(det);
  row.append(cell(formatDate(r.created_at)));
  const statusCell=cell('');const select=document.createElement('select');c.status.forEach(st=>{const op=document.createElement('option');op.value=st;op.textContent=st.replaceAll('_',' ');select.append(op)});select.value=r.status;statusCell.append(select);row.append(statusCell);
  const action=cell('');const save=document.createElement('button');save.className='btn light';save.textContent='Save';save.onclick=async()=>{save.disabled=true;const {error}=await supabase.from(c.table).update({status:select.value,...(view==='volunteers'||view==='ambassadors'?{updated_at:new Date().toISOString()}:{})}).eq('id',r.id);save.disabled=false;if(error){notice('appNotice','Could not update this record: '+error.message,true);return}r.status=select.value;notice('appNotice','Status updated.');};action.append(save);row.append(action);tbody.append(row);
