@@ -13,4 +13,6 @@ const fund=document.createElement('section');fund.className='rooted-global roote
 const fs=document.createElement('style');fs.textContent='.rooted-funding{background:#183d2b;color:#f7f4eb}.rooted-funding article{background:#214a36;color:#f7f4eb;border:1px solid #526b59}.rooted-funding .funding-note{display:inline-block;margin-top:14px;padding:9px 12px;border:1px solid #d5bd7b;color:#e8d6a4;font-size:13px}.rooted-funding .funding-contact{display:inline-block;margin-top:12px;color:#e8d6a4;text-decoration:underline;text-underline-offset:4px}.rooted-funding .funding-foot{margin-top:28px;max-width:800px;font-size:14px;color:#d9e0d7}';document.head.append(fs);
 s.after(fund);
 
+
+const stage5Script=document.createElement("script");stage5Script.src="stage5.js";stage5Script.defer=true;document.head.append(stage5Script);
 })();
